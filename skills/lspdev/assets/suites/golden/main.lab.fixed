@@ -1,0 +1,3 @@
+let zz = 0
+let z = 1
+let y = zz + 1

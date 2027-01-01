@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://phillarmonic.github.io/repertoire-ai/schema/repertoire.v1.json
+---
+schema: 1
+catalog:
+  name: language-assembly
+  description: Portable AI agent skills for The Language Assembly's tools
+  skills:
+    lspdev:
+      path: skills/lspdev
+      instructions:
+        agents:
+          - id: lspdev-guidance
+            source: skills/lspdev/pointers/agents.md
+            destination: AGENTS.md
+            mode: markdown-section
+    parlando:
+      path: skills/parlando
+      instructions:
+        agents:
+          - id: parlando-guidance
+            source: skills/parlando/pointers/agents.md
+            destination: AGENTS.md
+            mode: markdown-section
+    setup-lspdev:
+      path: skills/setup-lspdev
+      instructions:
+        agents:
+          - id: setup-lspdev-guidance
+            source: skills/setup-lspdev/pointers/agents.md
+            destination: AGENTS.md
+            mode: markdown-section
