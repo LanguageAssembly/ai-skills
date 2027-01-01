@@ -1,0 +1,205 @@
+[project]
+site_name = "The Language Assembly AI skills"
+site_description = "Agent skills for The Language Assembly's tools: teach a coding agent to use lspdev, Parlando and setup-lspdev correctly."
+site_url = "https://languageassembly.github.io/ai-skills/"
+repo_url = "https://github.com/LanguageAssembly/ai-skills"
+repo_name = "LanguageAssembly/ai-skills"
+copyright = "Copyright &copy; 2026 Phillarmonic Software"
+nav = [
+  { "Home" = "index.md" },
+  { "Install the skills" = "install.md" },
+  { "Skills" = "skills.md" },
+  { "Maintain a skill" = "maintain.md" },
+  { "ADR 0001" = "adr/0001-founding-decisions.md" },
+  { "Changelog" = "changelog.md" },
+  { "Glossary" = "glossary.md" },
+]
+extra_css = [
+  "stylesheets/phillarmonic.css",
+  "stylesheets/shiki.css",
+  "assets/components/mermaid-panzoom/styles.css",
+]
+extra_javascript = [
+  "javascripts/shiki.mjs",
+  { path = "assets/components/mermaid-panzoom/index.js", type = "module" },
+]
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
+
+# llms.txt opens with a setup guide written for a coding agent. The page index
+# below it is built from the sections.
+[project.plugins.llmstxt]
+enabled = true
+markdown_description = '''
+This catalog holds the agent skills for The Language Assembly's tools. A skill teaches a coding agent how a tool behaves: its commands, its exit codes, its API and its common mistakes. Repertoire installs them.
+
+Source: https://github.com/LanguageAssembly/ai-skills
+
+You are installing skills for the person you work with. Install only the ones their project uses, and ask before changing files they did not mention.
+
+## Check
+
+Run `repertoire --version`. When it is missing, show them the install instructions at https://phillarmonic.github.io/repertoire-ai/ and let them choose how to install it.
+
+Then pick the skills the project needs:
+
+- `lspdev`: the project has a language server to test.
+- `parlando`: the project builds a language server in Go with `github.com/LanguageAssembly/parlando-lsp`.
+- `setup-lspdev`: the project tests a language server in GitHub Actions.
+
+## Install
+
+For one repository, so the whole team gets the same version, run this in its root:
+
+```bash
+repertoire --project catalog add https://github.com/LanguageAssembly/ai-skills.git --name language-assembly
+repertoire --project add lspdev --catalog language-assembly
+```
+
+For every project on this machine:
+
+```bash
+repertoire catalog add https://github.com/LanguageAssembly/ai-skills.git --name language-assembly
+repertoire add lspdev --catalog language-assembly
+```
+
+Separate several skills with commas: `repertoire add lspdev,parlando --catalog language-assembly`.
+
+When a skill is already installed from the older `phillarmonic` catalog, add `--force` to replace it. Tell them first, because that also replaces any local edits to the installed copy.
+
+## Verify
+
+Run `repertoire show lspdev`, with `--project` for a project install. The catalog must be `language-assembly` and every target must say `intact`. Start a new agent session so the skill is loaded.
+
+## Know what it does not do
+
+- A skill is guidance. It does not install the tool. Each tool has its own setup guide: https://languageassembly.github.io/lspdev/llms.txt, https://languageassembly.github.io/parlando-lsp/llms.txt and https://languageassembly.github.io/setup-lspdev/llms.txt
+- Installing a skill does not update it later. Run `repertoire update` for that.
+
+The pages below are available as Markdown.
+'''
+
+[project.plugins.llmstxt.sections]
+"Pages" = [
+  { "index.md" = "Agent skills that teach a coding agent to test and build language servers with lspdev, Parlando and setup-lspdev." },
+  { "install.md" = "Install The Language Assembly's agent skills with Repertoire, for one repository or for every project on your machine." },
+  { "skills.md" = "What the lspdev, parlando and setup-lspdev agent skills cover, and when an agent loads each one." },
+  { "maintain.md" = "Add or update a skill in the catalog, test its examples against the released tool, and bump its version." },
+  { "adr/0001-founding-decisions.md" = "The decisions the skills catalog is built on: one skill per tool, tested examples and a version in every skill." },
+  { "changelog.md" = "Changes to The Language Assembly's agent skills catalog." },
+  { "glossary.md" = "Definitions for the terms the skills catalog documentation uses." },
+]
+
+[project.theme]
+custom_dir = "overrides"
+favicon = "assets/favicon.png"
+logo = "assets/phillarmonic-symbol.png"
+variant = "modern"
+language = "en"
+features = [
+  "content.code.copy",
+  "content.code.select",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+
+[project.theme.palette.toggle]
+icon = "lucide/sun-moon"
+name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+
+[project.theme.palette.toggle]
+icon = "lucide/sun"
+name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+
+[project.theme.palette.toggle]
+icon = "lucide/moon"
+name = "Switch to system preference"
+
+[project.markdown_extensions.admonition]
+
+[project.markdown_extensions.attr_list]
+
+[project.markdown_extensions.def_list]
+
+[project.markdown_extensions.footnotes]
+
+[project.markdown_extensions.md_in_html]
+
+[project.markdown_extensions.pymdownx.details]
+
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+
+[project.markdown_extensions.pymdownx.inlinehilite]
+
+[project.markdown_extensions.pymdownx.magiclink]
+
+[project.markdown_extensions.pymdownx.superfences]
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-yaml"
+format = "pymdownx.superfences.fence_code_format"
+name = "yaml"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-bash"
+format = "pymdownx.superfences.fence_code_format"
+name = "bash"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-text"
+format = "pymdownx.superfences.fence_code_format"
+name = "text"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-markdown"
+format = "pymdownx.superfences.fence_code_format"
+name = "markdown"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "mermaid"
+format = "pymdownx.superfences.fence_code_format"
+name = "mermaid"
+
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+
+[project.markdown_extensions.pymdownx.tilde]
+
+[project.markdown_extensions.toc]
+permalink = true
+
+[project.markdown_extensions.zensical_glossary]
+glossary_file = "glossary.md"
+heading_level = 2
+first_only = true
+base_url = "/ai-skills/glossary/"

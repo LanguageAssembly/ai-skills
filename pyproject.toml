@@ -1,0 +1,13 @@
+[project]
+name = "ai-skills-docs"
+version = "1.0.0"
+description = "Documentation site for ai-skills."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pyyaml>=6.0",
+    "zensical>=0.1.5",
+    "zensical-glossary>=1.2.1",
+]

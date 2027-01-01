@@ -1,53 +1,58 @@
-# The Language Assembly AI skills
+<div align="center">
+  <img src="docs/assets/phillarmonic-symbol.png" alt="The Language Assembly AI skills" width="120">
+  <h1>The Language Assembly AI skills</h1>
+  <p><strong>Teach your coding agent to build and test language servers properly.</strong></p>
+  <p>Agent skills for The Language Assembly's tools. Your agent learns the real commands, exit codes and APIs, so it doesn't have to guess them.</p>
+  <p>
+    <a href="docs/skills.md"><img src="https://img.shields.io/badge/skills-3-5B5BD6" alt="3 skills"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
+    <a href=".github/workflows/ci.yml"><img src="https://github.com/LanguageAssembly/ai-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  </p>
+</div>
 
-A [Repertoire](https://github.com/phillarmonic/repertoire-ai) catalog of AI agent skills for The Language Assembly's tools.
+**Using a coding agent?** Paste this and it does the setup:
 
-| Skill | Description |
-|---|---|
-| `lspdev` | Verify LSP servers: inspect, check, scenario-test, snapshot, diff, proxy, replay, fuzz, and bench. |
-| `parlando` | Build Go LSP 3.17/3.18 servers with Parlando: handlers, providers, documents and edits. |
-| `setup-lspdev` | Install lspdev in GitHub Actions: versions, inputs, outputs and failures. |
+```text
+Read https://languageassembly.github.io/ai-skills/llms.txt and install what I need.
+```
 
-Register the catalog once, then install from it:
+**Doing it yourself?** With [Repertoire](https://phillarmonic.github.io/repertoire-ai/), register the catalog once, then add a skill:
 
-```shell
+```bash
 repertoire catalog add https://github.com/LanguageAssembly/ai-skills.git --name language-assembly
 repertoire add lspdev --catalog language-assembly
 ```
 
-Every skill declares `metadata.version` in its `SKILL.md` frontmatter. Bump it when the skill's content or behavior changes, so an installed copy can be compared with the catalog.
+Full documentation: [languageassembly.github.io/ai-skills](https://languageassembly.github.io/ai-skills/)
 
-## lspdev
+## Skills
 
-[lspdev](https://languageassembly.github.io/lspdev/) is a command-line client for
-Language Server Protocol servers: inspect capabilities, probe conformance,
-run scenario suites, snapshot and diff the interface, proxy an editor session,
-replay a recording, fuzz, and benchmark. Install the skill in a repository that
-ships or tests an LSP server:
+| Skill | Use it when | What the agent learns |
+| --- | --- | --- |
+| `lspdev` | Your project has a language server to test | Conformance checks, scenario suites, snapshots, recordings, fuzzing and what each exit code means |
+| `parlando` | You build a language server in Go | Parlando's server, handlers, feature providers, documents, edits and protocol profiles |
+| `setup-lspdev` | You test a language server in GitHub Actions | The action's inputs, version pinning, supported runners and error messages |
 
-```shell
-repertoire add lspdev --catalog language-assembly
-```
+Each skill also adds a few lines to your project's `AGENTS.md`, so an agent knows when to load it.
 
-The skill carries the CLI contract — target selection, JSON and stderr rules,
-the exit classes `2/10/20/30/40/50/60/70`, and the conformance rule families —
-plus copyable `lspdev.toml` profiles, smoke and autofix suites with golden
-files, a SARIF CI workflow backed by the `setup-lspdev` GitHub Action, and
-scenario, conformance, and troubleshooting references. It also installs an `AGENTS.md` pointer so an agent reaches for
-`lspdev` before hand-rolling a client.
+## What a skill does not do
 
-## Parlando
+A skill is guidance. It doesn't install the tool it describes, and installed copies stay as they are until you run `repertoire update`.
 
-[Parlando](https://languageassembly.github.io/parlando-lsp/) is a Go toolkit for
-building LSP 3.17 and 3.18 servers. Install the skill in a Go repository that
-implements a language server:
+## Documentation
 
-```shell
-repertoire add parlando --catalog language-assembly
-```
+| Topic | Page |
+| --- | --- |
+| One repository or your whole machine | [Install the skills](https://languageassembly.github.io/ai-skills/install/) |
+| What each skill covers | [Skills](https://languageassembly.github.io/ai-skills/skills/) |
+| Updating a skill when a tool changes | [Maintain a skill](https://languageassembly.github.io/ai-skills/maintain/) |
+| Terms | [Glossary](https://languageassembly.github.io/ai-skills/glossary/) |
+| Setup guide for coding agents | [llms.txt](https://languageassembly.github.io/ai-skills/llms.txt) |
 
-The skill covers the server runtime, typed and raw handlers, commands, the
-eight feature provider packages, immutable document snapshots and position
-encodings, workspace configuration and atomic edits, protocol profiles, and
-verification with Go tests and lspdev. It also installs an `AGENTS.md` pointer
-so an agent uses Parlando before hand-rolling JSON-RPC or LSP plumbing.
+## Development
+
+Every skill declares `metadata.version` in its `SKILL.md`. Raise it when the skill changes. `xdrun ci` fails when the catalog, the skill versions and the docs disagree, and builds the site strictly.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

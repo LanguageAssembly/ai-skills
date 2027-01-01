@@ -69,3 +69,8 @@ Temporary Items
 
 .idea
 graphify-out
+
+# Documentation build
+.venv/
+.cache/
+site/

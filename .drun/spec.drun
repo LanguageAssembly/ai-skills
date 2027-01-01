@@ -1,0 +1,27 @@
+# Run `xdrun --list` to inspect available tasks. `xdrun ci` is the local and CI
+# gate.
+
+version: 2.0
+
+project "ai-skills" version "1.0.0":
+  requires tools:
+    uv
+
+task "default" means "Show available project automation":
+  info "Run xdrun --list to inspect tasks"
+
+task "docs" means "Serve documentation with live reload":
+  run "uv run zensical serve" attached
+
+task "docs:build" means "Build the documentation site strictly":
+  run "uv run zensical build --clean --strict"
+
+task "docs:check" means "Check that the catalog, the skills and the docs agree":
+  run "uv run python scripts/check_docs.py"
+
+task "ci" means "Run every check":
+  step "docs:check"
+  call task "docs:check"
+  step "docs:build"
+  call task "docs:build"
+  success "All checks completed successfully."
